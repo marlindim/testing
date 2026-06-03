@@ -1,0 +1,8 @@
+site_name: 'testing'
+site_description: 'for testing'
+
+nav:
+  - Home: index.md
+
+plugins:
+  - techdocs-core

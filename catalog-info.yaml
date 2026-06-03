@@ -1,0 +1,44 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: testing
+  description: for testing
+  annotations:
+    github.com/project-slug: marlindim/testing
+    backstage.io/techdocs-ref: dir:.
+    owasp.org/dependency-check-report: https://marlindim.github.io/testing/owasp/dependency-check-report.html
+    backstage.io/kubernetes-id: testing
+    backstage.io/kubernetes-namespace: default
+  tags:
+    - nodejs
+    - express
+    - typescript
+    - api
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/devops
+  providesApis:
+    - testing-api
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: testing-api
+  description: REST API for testing
+spec:
+  type: openapi
+  lifecycle: experimental
+  owner: group:default/devops
+  definition: |
+    openapi: 3.0.0
+    info:
+      title: testing
+      version: 1.0.0
+    paths:
+      /health:
+        get:
+          summary: Health check
+          responses:
+            '200':
+              description: Service is healthy
